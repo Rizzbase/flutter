@@ -1,0 +1,6 @@
+.dart_tool/
+build/
+doc/api/
+*.rizz
+*.rizz.manifest.json
+pubspec.lock

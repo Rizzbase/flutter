@@ -1,0 +1,7 @@
+include: package:lints/recommended.yaml
+
+analyzer:
+  exclude:
+    # Flutter wiring snippet. It imports Flutter packages that the
+    # pure Dart core deliberately does not depend on.
+    - example/flutter_app/**

@@ -1,0 +1,17 @@
+name: rizzbase
+description: >-
+  Rizzbase for Flutter and Dart. One encrypted .rizz file on the device.
+  The database that never phones home.
+version: 0.1.0
+homepage: https://www.rizzbase.tech
+repository: https://github.com/Rizzbase/flutter
+
+environment:
+  sdk: ^3.0.0
+
+dependencies:
+  cryptography: ^2.7.0
+
+dev_dependencies:
+  lints: ^5.0.0
+  test: ^1.25.0

@@ -448,6 +448,8 @@ class Database {
       throw InvalidFormat('file exceeds 64 MiB limit');
     }
     final temp = File('$_path.tmp-${_hex(_randomBytes(6))}');
+    // Exclusive create: never write through a pre planted temp symlink.
+    await temp.create(exclusive: true);
     await temp.writeAsString(text, flush: true);
     await temp.rename(_path);
     return this;
@@ -458,7 +460,10 @@ class Database {
     if (name.trim().isEmpty || name.length > 256) {
       throw InvalidArgument('invalid lobby name');
     }
-    final id = _hex(_randomBytes(8));
+    var id = _hex(_randomBytes(8));
+    while (_project.lobbies.containsKey(id)) {
+      id = _hex(_randomBytes(8));
+    }
     _project.lobbies[id] = Lobby(
       id: id,
       name: name,
@@ -546,6 +551,7 @@ class Database {
       throw InvalidFormat('missing RIZZ header');
     }
     final temp = File('$path.tmp-${_hex(_randomBytes(6))}');
+    await temp.create(exclusive: true);
     await temp.writeAsBytes(bytes, flush: true);
     await temp.rename(path);
   }
@@ -582,6 +588,8 @@ class Database {
   ) async {
     final file = File(mirrorPath);
     if (!await file.exists()) return false;
+    // Bound the read before loading a mirror into memory.
+    if (await file.length() > rizzbaseMaxFileSize) return false;
     final bytes = await file.readAsBytes();
     if (bytes.length != manifest.fileBytes) return false;
     final hash = await Sha256().hash(bytes);

@@ -1,6 +1,10 @@
 # Rizzbase for Flutter
 
+**Build without limits. Own what you build.**
+
 The database that never phones home.
+
+Your database. Your device. Your keys.
 
 Simple Flutter and Dart SDK for Rizzbase. One encrypted `.rizz`
 file on the device. No server. No account. Records stay sealed on
